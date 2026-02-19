@@ -7,13 +7,13 @@ import com.fulfilment.application.monolith.warehouses.domain.ports.WarehouseStor
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
-public class ReplaceWarehouseUseCase implements ReplaceWarehouseOperation {
+public class ReplaceWarehouseOperationImpl implements ReplaceWarehouseOperation {
 
   private final WarehouseStore warehouseStore;
   private final LocationResolver locationResolver;
 
-  public ReplaceWarehouseUseCase(WarehouseStore warehouseStore,
-                                 LocationResolver locationResolver) {
+  public ReplaceWarehouseOperationImpl(WarehouseStore warehouseStore,
+                                       LocationResolver locationResolver) {
     this.warehouseStore = warehouseStore;
     this.locationResolver = locationResolver;
   }

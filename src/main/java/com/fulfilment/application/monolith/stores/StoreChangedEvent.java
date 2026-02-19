@@ -4,8 +4,7 @@ public class StoreChangedEvent {
 
     public enum Action {
         CREATE,
-        UPDATE,
-        DELETE
+        UPDATE
     }
 
     public final Store store;

@@ -23,9 +23,6 @@ public class StoreEventListener {
             case UPDATE:
                 legacyStoreManagerGateway.updateStoreOnLegacySystem(event.store);
                 break;
-
-            case DELETE:
-                break;
         }
     }
 }

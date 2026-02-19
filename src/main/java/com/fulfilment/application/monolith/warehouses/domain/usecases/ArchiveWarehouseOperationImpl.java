@@ -6,11 +6,11 @@ import com.fulfilment.application.monolith.warehouses.domain.ports.WarehouseStor
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
-public class ArchiveWarehouseUseCase implements ArchiveWarehouseOperation {
+public class ArchiveWarehouseOperationImpl implements ArchiveWarehouseOperation {
 
   private final WarehouseStore warehouseStore;
 
-  public ArchiveWarehouseUseCase(WarehouseStore warehouseStore) {
+  public ArchiveWarehouseOperationImpl(WarehouseStore warehouseStore) {
     this.warehouseStore = warehouseStore;
   }
 

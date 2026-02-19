@@ -1,9 +1,9 @@
 package com.fulfilment.application.monolith.warehouses.adapters.restapi;
 
 import com.fulfilment.application.monolith.warehouses.adapters.database.WarehouseRepository;
-import com.fulfilment.application.monolith.warehouses.domain.usecases.ArchiveWarehouseUseCase;
-import com.fulfilment.application.monolith.warehouses.domain.usecases.CreateWarehouseUseCase;
-import com.fulfilment.application.monolith.warehouses.domain.usecases.ReplaceWarehouseUseCase;
+import com.fulfilment.application.monolith.warehouses.domain.usecases.ArchiveWarehouseOperationImpl;
+import com.fulfilment.application.monolith.warehouses.domain.usecases.CreateWarehouseOperationImpl;
+import com.fulfilment.application.monolith.warehouses.domain.usecases.ReplaceWarehouseOperationImpl;
 import com.warehouse.api.WarehouseResource;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
@@ -14,9 +14,9 @@ import java.util.List;
 public class WarehouseResourceImpl implements WarehouseResource {
 
   @Inject WarehouseRepository warehouseRepository;
-  @Inject CreateWarehouseUseCase createUseCase;
-  @Inject ArchiveWarehouseUseCase archiveUseCase;
-  @Inject ReplaceWarehouseUseCase replaceUseCase;
+  @Inject CreateWarehouseOperationImpl createWarehouseOperationImpl;
+  @Inject ArchiveWarehouseOperationImpl archiveWarehouseOperationImpl;
+  @Inject ReplaceWarehouseOperationImpl replaceWarehouseOperationImpl;
 
   @Override
   public List<com.warehouse.api.beans.Warehouse> listAllWarehousesUnits() {
@@ -33,7 +33,7 @@ public class WarehouseResourceImpl implements WarehouseResource {
 
     var domain = toDomain(data);
 
-    createUseCase.create(domain);
+    createWarehouseOperationImpl.create(domain);
 
     return toWarehouseResponse(domain);
   }
@@ -59,7 +59,7 @@ public class WarehouseResourceImpl implements WarehouseResource {
       throw new RuntimeException("Warehouse not found");
     }
 
-    archiveUseCase.archive(warehouse);
+    archiveWarehouseOperationImpl.archive(warehouse);
   }
 
   @Override
@@ -70,7 +70,7 @@ public class WarehouseResourceImpl implements WarehouseResource {
     var domain = toDomain(data);
     domain.businessUnitCode = businessUnitCode;
 
-    replaceUseCase.replace(domain);
+    replaceWarehouseOperationImpl.replace(domain);
 
     return toWarehouseResponse(domain);
   }

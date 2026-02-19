@@ -28,7 +28,6 @@ import jakarta.enterprise.event.Event;
 @Consumes("application/json")
 public class StoreResource {
 
-  @Inject LegacyStoreManagerGateway legacyStoreManagerGateway;
   @Inject Event<StoreChangedEvent> storeEvent;
 
   private static final Logger LOGGER = Logger.getLogger(StoreResource.class.getName());
@@ -55,11 +54,6 @@ public class StoreResource {
       throw new WebApplicationException("Id was invalidly set on request.", 422);
     }
 
-    //store.persist();
-
-    //legacyStoreManagerGateway.createStoreOnLegacySystem(store);
-
-    //return Response.ok(store).status(201).build();
     store.persist();
 
     storeEvent.fire(new StoreChangedEvent(store, StoreChangedEvent.Action.CREATE));
@@ -111,7 +105,6 @@ public class StoreResource {
       entity.quantityProductsInStock = updatedStore.quantityProductsInStock;
     }
 
-    //legacyStoreManagerGateway.updateStoreOnLegacySystem(updatedStore);
     storeEvent.fire(new StoreChangedEvent(entity, StoreChangedEvent.Action.UPDATE));
 
     return entity;
@@ -126,8 +119,6 @@ public class StoreResource {
       throw new WebApplicationException("Store with id of " + id + " does not exist.", 404);
     }
     entity.delete();
-
-    storeEvent.fire(new StoreChangedEvent(entity, StoreChangedEvent.Action.DELETE));
 
     return Response.status(204).build();
   }
